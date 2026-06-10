@@ -1,5 +1,6 @@
 import { Wire } from './entities/Wire'
 import { Ball, splitBall } from './entities/Ball'
+import { Player } from './entities/Player'
 
 interface CollisionResult {
   nextWires: Wire[]
@@ -43,4 +44,15 @@ export function resolveCollisions(wires: Wire[], balls: Ball[]): CollisionResult
 function checkHit(wire: Wire, ball: Ball): boolean {
   if (Math.abs(wire.x - ball.x) > ball.radius) return false
   return ball.y >= wire.top && ball.y <= wire.bottom
+}
+
+export function checkPlayerHit(player: Player, balls: Ball[]): boolean {
+  for (const ball of balls) {
+    const nearestX = Math.max(player.x - player.width / 2, Math.min(ball.x, player.x + player.width / 2))
+    const nearestY = Math.max(player.y - player.height / 2, Math.min(ball.y, player.y + player.height / 2))
+    const dx = ball.x - nearestX
+    const dy = ball.y - nearestY
+    if (dx * dx + dy * dy < ball.radius * ball.radius) return true
+  }
+  return false
 }

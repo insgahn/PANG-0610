@@ -11,7 +11,7 @@ export default function App() {
   return (
     <>
       {screen === 'main'   && <MainScreen onStart={() => setScreen('game')} />}
-      {screen === 'game'   && <GameScreen onGoMain={() => setScreen('main')} onGoResult={() => setScreen('result')} />}
+      {screen === 'game'   && <GameScreen onGoMain={() => setScreen('main')} onGoResult={() => setScreen('result')} onGameOver={() => setScreen('result')} />}
       {screen === 'result' && <ResultScreen onGoMain={() => setScreen('main')} />}
     </>
   )
