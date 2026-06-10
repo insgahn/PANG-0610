@@ -48,3 +48,20 @@ TypeScript 설정은 앱 코드(`tsconfig.app.json`)와 Vite 설정 파일(`tsco
 | `docs/FEATURES/main.md` | 첫 메인화면 구성 — 레이아웃, 메뉴 버튼, 상태 관리 |
 | `docs/FEATURES/game_rule.md` | 게임 룰 상세 — 공 분열 규칙, 점수 체계, 패배 조건, 아이템 |
 | `docs/FEATURES/mission1.md` | 미션 1 — 입문 난이도, 스테이지 구성, 튜토리얼 가이드 |
+
+## 개발 계획 문서
+
+| 파일 | 내용 |
+|------|------|
+| `docs/PLAN.md` | Phase별 개발 목표 — 각 단계에서 달성할 기능 범위와 우선순위 정의 |
+
+## 설계 문서
+
+Phase별 구현 설계는 `docs/design/` 디렉토리에 작성합니다.
+구현 시작 전 고객 검토를 거치며, 각 문서는 컴포넌트 구조·파일 구조·스타일 방향·검토 요청 사항을 포함합니다.
+
+파일 네이밍: `docs/design/phase{N}.md`
+
+| Phase | 파일 | 상태 |
+|-------|------|------|
+| 1 | `docs/design/phase1.md` | 구현 완료 — 고객 검토 중 |
