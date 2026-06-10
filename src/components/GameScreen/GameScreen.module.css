@@ -24,6 +24,7 @@
   align-items: center;
   justify-content: center;
   padding: 0 0 32px;
+  position: relative;
 }
 
 .canvas {
@@ -57,4 +58,54 @@
   text-shadow: 0 0 12px rgba(120, 200, 255, 0.7);
   min-width: 90px;
   text-align: right;
+}
+
+.timer {
+  min-width: 72px;
+  text-align: center;
+}
+
+.timerNormal {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.04em;
+}
+
+.timerUrgent {
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: #ff6b6b;
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 12px rgba(255, 80, 80, 0.8);
+  animation: pulse 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  from { opacity: 1; }
+  to   { opacity: 0.6; }
+}
+
+.tutorialMessage {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 10px 20px;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(8px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
 }

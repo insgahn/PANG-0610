@@ -7,6 +7,13 @@ interface ResultScreenProps {
   onGoMain: () => void
 }
 
+const GRADE_CLASS: Record<string, string> = {
+  S: styles.gradeS,
+  A: styles.gradeA,
+  B: styles.gradeB,
+  C: styles.gradeC,
+}
+
 export default function ResultScreen({ result, onGoMain }: ResultScreenProps) {
   return (
     <div className={styles.container}>
@@ -19,6 +26,12 @@ export default function ResultScreen({ result, onGoMain }: ResultScreenProps) {
           <span className={styles.label}>점수</span>
           <span className={styles.scoreValue}>{result.score.toLocaleString()}</span>
         </div>
+        {result.cleared && result.grade && (
+          <div className={styles.row}>
+            <span className={styles.label}>등급</span>
+            <span className={GRADE_CLASS[result.grade] ?? styles.gradeC}>{result.grade}</span>
+          </div>
+        )}
       </div>
 
       <MenuButton label="메인으로" onClick={onGoMain} />

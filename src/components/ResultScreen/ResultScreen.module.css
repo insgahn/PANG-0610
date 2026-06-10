@@ -79,3 +79,34 @@
   letter-spacing: 0.08em;
   text-shadow: 0 0 16px rgba(120, 200, 255, 0.8);
 }
+
+.gradeS {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #ffd700;
+  text-shadow: 0 0 20px rgba(255, 200, 0, 0.8);
+  letter-spacing: 0.1em;
+}
+
+.gradeA {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #c0c0c0;
+  text-shadow: 0 0 16px rgba(200, 200, 200, 0.7);
+  letter-spacing: 0.1em;
+}
+
+.gradeB {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #7ecfff;
+  text-shadow: 0 0 16px rgba(100, 180, 255, 0.7);
+  letter-spacing: 0.1em;
+}
+
+.gradeC {
+  font-size: 2rem;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.75);
+  letter-spacing: 0.1em;
+}

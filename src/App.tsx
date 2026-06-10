@@ -8,11 +8,12 @@ type Screen = 'main' | 'game' | 'result'
 export interface GameResult {
   score: number
   cleared: boolean
+  grade: 'S' | 'A' | 'B' | 'C' | null
 }
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>('main')
-  const [result, setResult] = useState<GameResult>({ score: 0, cleared: false })
+  const [result, setResult] = useState<GameResult>({ score: 0, cleared: false, grade: null })
 
   return (
     <>
@@ -22,8 +23,8 @@ export default function App() {
       {screen === 'game' && (
         <GameScreen
           onGoMain={() => setScreen('main')}
-          onClear={(score) => { setResult({ score, cleared: true }); setScreen('result') }}
-          onGameOver={(score) => { setResult({ score, cleared: false }); setScreen('result') }}
+          onClear={(score, grade) => { setResult({ score, cleared: true, grade }); setScreen('result') }}
+          onGameOver={(score) => { setResult({ score, cleared: false, grade: null }); setScreen('result') }}
         />
       )}
       {screen === 'result' && (
