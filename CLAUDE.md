@@ -38,3 +38,13 @@ npm install -D vitest @testing-library/react @testing-library/jest-dom
 - `src/vite-env.d.ts`: Vite 클라이언트 타입 선언
 
 TypeScript 설정은 앱 코드(`tsconfig.app.json`)와 Vite 설정 파일(`tsconfig.node.json`)이 분리되어 있으며, `tsconfig.json`이 두 설정을 참조합니다.
+
+## 기획 문서
+
+기능별 상세 기획은 `docs/FEATURES/` 디렉토리에 작성합니다.
+
+| 파일 | 내용 |
+|------|------|
+| `docs/FEATURES/main.md` | 첫 메인화면 구성 — 레이아웃, 메뉴 버튼, 상태 관리 |
+| `docs/FEATURES/game_rule.md` | 게임 룰 상세 — 공 분열 규칙, 점수 체계, 패배 조건, 아이템 |
+| `docs/FEATURES/mission1.md` | 미션 1 — 입문 난이도, 스테이지 구성, 튜토리얼 가이드 |
