@@ -5,6 +5,7 @@ import { useGameLoop } from '../../game/useGameLoop'
 import { createPlayer, updatePlayer, drawPlayer, CANVAS_WIDTH, CANVAS_HEIGHT } from '../../game/entities/Player'
 import { Wire, spawnWire, updateWires, drawWires } from '../../game/entities/Wire'
 import { Ball, createBall, updateBalls, drawBalls } from '../../game/entities/Ball'
+import { resolveCollisions } from '../../game/collision'
 import styles from './GameScreen.module.css'
 
 interface GameScreenProps {
@@ -33,6 +34,10 @@ export default function GameScreen({ onGoMain, onGoResult }: GameScreenProps) {
 
     wiresRef.current = updateWires(wiresRef.current, deltaTime)
     updateBalls(ballsRef.current, deltaTime)
+
+    const { nextWires, nextBalls } = resolveCollisions(wiresRef.current, ballsRef.current)
+    wiresRef.current = nextWires
+    ballsRef.current = nextBalls
   }, [keys])
 
   const draw = useCallback(() => {

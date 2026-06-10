@@ -68,4 +68,5 @@ Phase별 구현 설계는 `docs/design/` 디렉토리에 작성합니다.
 | 2 | `docs/design/phase2.md` | 구현 완료 |
 | 3 | `docs/design/phase3.md` | 구현 완료 |
 | 4 | `docs/design/phase4.md` | 구현 완료 |
-| 5 | `docs/design/phase5.md` | 작성 완료 — 검토 대기 |
+| 5 | `docs/design/phase5.md` | 구현 완료 |
+| 6 | `docs/design/phase6.md` | 작성 완료 — 검토 대기 |

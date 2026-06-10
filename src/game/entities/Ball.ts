@@ -66,6 +66,15 @@ export function updateBalls(balls: Ball[], deltaTime: number): void {
   }
 }
 
+export function splitBall(ball: Ball): Ball[] {
+  const newLevel = ball.level - 1
+  const left = createBall(newLevel, ball.x, ball.y, -1)
+  const right = createBall(newLevel, ball.x, ball.y, +1)
+  left.vy = BOUNCE_VY[newLevel]
+  right.vy = BOUNCE_VY[newLevel]
+  return [left, right]
+}
+
 export function drawBalls(ctx: CanvasRenderingContext2D, balls: Ball[]): void {
   for (const b of balls) {
     ctx.beginPath()
