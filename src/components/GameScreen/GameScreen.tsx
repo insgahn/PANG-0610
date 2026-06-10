@@ -13,11 +13,11 @@ const INVINCIBLE_DURATION = 2.0
 
 interface GameScreenProps {
   onGoMain: () => void
-  onGoResult: () => void  // TODO: Phase 8에서 제거 — 화면 전환 테스트용 임시 버튼
-  onGameOver: () => void
+  onClear: (score: number) => void
+  onGameOver: (score: number) => void
 }
 
-export default function GameScreen({ onGoMain, onGoResult, onGameOver }: GameScreenProps) {
+export default function GameScreen({ onGoMain, onClear, onGameOver }: GameScreenProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const keys = useKeyInput()
   const playerRef = useRef(createPlayer())
@@ -26,9 +26,13 @@ export default function GameScreen({ onGoMain, onGoResult, onGameOver }: GameScr
   const fireCooldownRef = useRef(0)
   const livesRef = useRef(MAX_LIVES)
   const invincibleRef = useRef(0)
+  const scoreRef = useRef(0)
+  const clearedRef = useRef(false)
   const [lives, setLives] = useState(MAX_LIVES)
+  const [score, setScore] = useState(0)
 
   const update = useCallback((deltaTime: number) => {
+    if (clearedRef.current) return
     const player = playerRef.current
 
     updatePlayer(player, keys.current, deltaTime)
@@ -42,9 +46,21 @@ export default function GameScreen({ onGoMain, onGoResult, onGameOver }: GameScr
     wiresRef.current = updateWires(wiresRef.current, deltaTime)
     updateBalls(ballsRef.current, deltaTime)
 
-    const { nextWires, nextBalls } = resolveCollisions(wiresRef.current, ballsRef.current)
+    const { nextWires, nextBalls, scoreGained } = resolveCollisions(wiresRef.current, ballsRef.current)
     wiresRef.current = nextWires
     ballsRef.current = nextBalls
+
+    if (scoreGained > 0) {
+      scoreRef.current += scoreGained
+      setScore(scoreRef.current)
+    }
+
+    // 클리어 판정
+    if (ballsRef.current.length === 0) {
+      clearedRef.current = true
+      onClear(scoreRef.current)
+      return
+    }
 
     // 피격 판정
     invincibleRef.current = Math.max(0, invincibleRef.current - deltaTime)
@@ -53,10 +69,10 @@ export default function GameScreen({ onGoMain, onGoResult, onGameOver }: GameScr
       setLives(livesRef.current)
       invincibleRef.current = INVINCIBLE_DURATION
       if (livesRef.current <= 0) {
-        onGameOver()
+        onGameOver(scoreRef.current)
       }
     }
-  }, [keys, onGameOver])
+  }, [keys, onClear, onGameOver])
 
   const draw = useCallback(() => {
     const canvas = canvasRef.current
@@ -71,11 +87,8 @@ export default function GameScreen({ onGoMain, onGoResult, onGameOver }: GameScr
     drawBalls(ctx, ballsRef.current)
     drawWires(ctx, wiresRef.current)
 
-    // 무적 중 플레이어 깜빡임
     const blink = invincibleRef.current > 0 && Math.floor(invincibleRef.current / 0.15) % 2 === 0
-    if (!blink) {
-      drawPlayer(ctx, playerRef.current)
-    }
+    if (!blink) drawPlayer(ctx, playerRef.current)
   }, [])
 
   useGameLoop(update, draw)
@@ -91,8 +104,7 @@ export default function GameScreen({ onGoMain, onGoResult, onGameOver }: GameScr
             </span>
           ))}
         </div>
-        {/* TODO: Phase 8에서 제거 — 화면 전환 테스트용 임시 버튼 */}
-        <MenuButton label="결과보기 (임시)" onClick={onGoResult} />
+        <div className={styles.score}>{score.toLocaleString()}</div>
       </div>
 
       <div className={styles.canvasWrapper}>

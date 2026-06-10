@@ -2,15 +2,19 @@ import { Wire } from './entities/Wire'
 import { Ball, splitBall } from './entities/Ball'
 import { Player } from './entities/Player'
 
+const SCORE_TABLE: Record<number, number> = { 4: 10, 3: 20, 2: 40, 1: 80 }
+
 interface CollisionResult {
   nextWires: Wire[]
   nextBalls: Ball[]
+  scoreGained: number
 }
 
 export function resolveCollisions(wires: Wire[], balls: Ball[]): CollisionResult {
   const removedWireIndices = new Set<number>()
   const removedBallIndices = new Set<number>()
   const spawnedBalls: Ball[] = []
+  let scoreGained = 0
 
   for (let wi = 0; wi < wires.length; wi++) {
     if (removedWireIndices.has(wi)) continue
@@ -24,6 +28,7 @@ export function resolveCollisions(wires: Wire[], balls: Ball[]): CollisionResult
         removedWireIndices.add(wi)
         removedBallIndices.add(bi)
 
+        scoreGained += SCORE_TABLE[ball.level]
         if (ball.level > 1) {
           spawnedBalls.push(...splitBall(ball))
         }
@@ -38,7 +43,7 @@ export function resolveCollisions(wires: Wire[], balls: Ball[]): CollisionResult
     ...spawnedBalls,
   ]
 
-  return { nextWires, nextBalls }
+  return { nextWires, nextBalls, scoreGained }
 }
 
 function checkHit(wire: Wire, ball: Ball): boolean {

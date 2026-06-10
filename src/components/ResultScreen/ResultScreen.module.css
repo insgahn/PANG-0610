@@ -13,14 +13,24 @@
     radial-gradient(ellipse 50% 45% at 15% 80%, rgba(0, 220, 180, 0.35) 0%, transparent 60%);
 }
 
-.title {
+.titleClear {
   font-size: 2.5rem;
   font-weight: 900;
   letter-spacing: 0.4em;
-  color: #fff;
+  color: #7fffb2;
   text-shadow:
     0 1px 0 rgba(255, 255, 255, 0.6),
-    0 0 40px rgba(180, 130, 255, 0.5);
+    0 0 40px rgba(100, 255, 160, 0.7);
+}
+
+.titleGameOver {
+  font-size: 2.5rem;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  color: #ff6b6b;
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.3),
+    0 0 40px rgba(255, 80, 80, 0.7);
 }
 
 .card {
@@ -60,4 +70,12 @@
   font-weight: 700;
   color: rgba(255, 255, 255, 0.4);
   letter-spacing: 0.1em;
+}
+
+.scoreValue {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 16px rgba(120, 200, 255, 0.8);
 }
