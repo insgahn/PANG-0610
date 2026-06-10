@@ -3,6 +3,7 @@ import MenuButton from '../ui/MenuButton'
 import { useKeyInput } from '../../game/useKeyInput'
 import { useGameLoop } from '../../game/useGameLoop'
 import { createPlayer, updatePlayer, drawPlayer, CANVAS_WIDTH, CANVAS_HEIGHT } from '../../game/entities/Player'
+import { Wire, spawnWire, updateWires, drawWires } from '../../game/entities/Wire'
 import styles from './GameScreen.module.css'
 
 interface GameScreenProps {
@@ -14,9 +15,21 @@ export default function GameScreen({ onGoMain, onGoResult }: GameScreenProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const keys = useKeyInput()
   const playerRef = useRef(createPlayer())
+  const wiresRef = useRef<Wire[]>([])
+  const fireCooldownRef = useRef(0)
 
   const update = useCallback((deltaTime: number) => {
-    updatePlayer(playerRef.current, keys.current, deltaTime)
+    const player = playerRef.current
+
+    updatePlayer(player, keys.current, deltaTime)
+
+    fireCooldownRef.current = Math.max(0, fireCooldownRef.current - deltaTime)
+    if (keys.current.has(' ') && fireCooldownRef.current === 0) {
+      wiresRef.current = [...wiresRef.current, spawnWire(player)]
+      fireCooldownRef.current = 0.1
+    }
+
+    wiresRef.current = updateWires(wiresRef.current, deltaTime)
   }, [keys])
 
   const draw = useCallback(() => {
@@ -27,10 +40,10 @@ export default function GameScreen({ onGoMain, onGoResult }: GameScreenProps) {
 
     ctx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT)
 
-    // 배경
     ctx.fillStyle = '#0d0f1a'
     ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT)
 
+    drawWires(ctx, wiresRef.current)
     drawPlayer(ctx, playerRef.current)
   }, [])
 
