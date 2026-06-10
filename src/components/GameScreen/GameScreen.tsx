@@ -4,6 +4,7 @@ import { useKeyInput } from '../../game/useKeyInput'
 import { useGameLoop } from '../../game/useGameLoop'
 import { createPlayer, updatePlayer, drawPlayer, CANVAS_WIDTH, CANVAS_HEIGHT } from '../../game/entities/Player'
 import { Wire, spawnWire, updateWires, drawWires } from '../../game/entities/Wire'
+import { Ball, createBall, updateBalls, drawBalls } from '../../game/entities/Ball'
 import styles from './GameScreen.module.css'
 
 interface GameScreenProps {
@@ -16,6 +17,7 @@ export default function GameScreen({ onGoMain, onGoResult }: GameScreenProps) {
   const keys = useKeyInput()
   const playerRef = useRef(createPlayer())
   const wiresRef = useRef<Wire[]>([])
+  const ballsRef = useRef<Ball[]>([createBall()])
   const fireCooldownRef = useRef(0)
 
   const update = useCallback((deltaTime: number) => {
@@ -30,6 +32,7 @@ export default function GameScreen({ onGoMain, onGoResult }: GameScreenProps) {
     }
 
     wiresRef.current = updateWires(wiresRef.current, deltaTime)
+    updateBalls(ballsRef.current, deltaTime)
   }, [keys])
 
   const draw = useCallback(() => {
@@ -43,6 +46,7 @@ export default function GameScreen({ onGoMain, onGoResult }: GameScreenProps) {
     ctx.fillStyle = '#0d0f1a'
     ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT)
 
+    drawBalls(ctx, ballsRef.current)
     drawWires(ctx, wiresRef.current)
     drawPlayer(ctx, playerRef.current)
   }, [])
