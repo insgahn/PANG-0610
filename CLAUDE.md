@@ -65,3 +65,4 @@ Phase별 구현 설계는 `docs/design/` 디렉토리에 작성합니다.
 | Phase | 파일 | 상태 |
 |-------|------|------|
 | 1 | `docs/design/phase1.md` | 구현 완료 — 고객 검토 중 |
+| 2 | `docs/design/phase2.md` | 작성 완료 — 검토 대기 |

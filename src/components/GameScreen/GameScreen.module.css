@@ -1,0 +1,32 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #0a0a14;
+  background-image:
+    radial-gradient(ellipse 70% 55% at 20% 20%, rgba(120, 60, 255, 0.55) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 50% at 80% 15%, rgba(0, 180, 255, 0.45) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 60% at 75% 85%, rgba(255, 60, 160, 0.4) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 45% at 15% 80%, rgba(0, 220, 180, 0.35) 0%, transparent 60%);
+}
+
+.hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 32px;
+  gap: 12px;
+}
+
+.canvas {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.placeholder {
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 1.1rem;
+  letter-spacing: 0.15em;
+}
