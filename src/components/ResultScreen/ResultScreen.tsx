@@ -5,6 +5,7 @@ import styles from './ResultScreen.module.css'
 interface ResultScreenProps {
   result: GameResult
   onGoMain: () => void
+  onRetry: () => void
 }
 
 const GRADE_CLASS: Record<string, string> = {
@@ -14,7 +15,7 @@ const GRADE_CLASS: Record<string, string> = {
   C: styles.gradeC,
 }
 
-export default function ResultScreen({ result, onGoMain }: ResultScreenProps) {
+export default function ResultScreen({ result, onGoMain, onRetry }: ResultScreenProps) {
   return (
     <div className={styles.container}>
       <h2 className={result.cleared ? styles.titleClear : styles.titleGameOver}>
@@ -34,7 +35,10 @@ export default function ResultScreen({ result, onGoMain }: ResultScreenProps) {
         )}
       </div>
 
-      <MenuButton label="메인으로" onClick={onGoMain} />
+      <div className={styles.actions}>
+        <MenuButton label="재도전" onClick={onRetry} />
+        <MenuButton label="메인으로" onClick={onGoMain} />
+      </div>
     </div>
   )
 }

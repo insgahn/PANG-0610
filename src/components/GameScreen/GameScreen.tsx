@@ -6,11 +6,11 @@ import { createPlayer, updatePlayer, drawPlayer, CANVAS_WIDTH, CANVAS_HEIGHT } f
 import { Wire, spawnWire, updateWires, drawWires } from '../../game/entities/Wire'
 import { Ball, createBall, updateBalls, drawBalls } from '../../game/entities/Ball'
 import { resolveCollisions, checkPlayerHit } from '../../game/collision'
+import { MissionConfig } from '../../game/missionConfig'
 import styles from './GameScreen.module.css'
 
 const MAX_LIVES = 3
 const INVINCIBLE_DURATION = 2.0
-const TIME_LIMIT = 60
 
 type Grade = 'S' | 'A' | 'B' | 'C'
 
@@ -21,11 +21,15 @@ function calcGrade(score: number): Grade {
   return 'C'
 }
 
-function initialBalls(): Ball[] {
-  return [
-    createBall(4, CANVAS_WIDTH * 0.25, 80, 1),
-    createBall(4, CANVAS_WIDTH * 0.75, 80, -1),
-  ]
+function initialBalls(mission: MissionConfig): Ball[] {
+  const positions = [0.25, 0.5, 0.75]
+  const dirs = [1, -1, 1]
+  return Array.from({ length: mission.ballCount }, (_, i) => {
+    const x = CANVAS_WIDTH * positions[i % positions.length]
+    const ball = createBall(mission.ballLevel, x, 80, dirs[i % dirs.length])
+    ball.vx *= mission.speedMultiplier
+    return ball
+  })
 }
 
 interface TutorialState {
@@ -37,23 +41,24 @@ interface TutorialState {
 }
 
 interface GameScreenProps {
+  mission: MissionConfig
   onGoMain: () => void
   onClear: (score: number, grade: Grade) => void
   onGameOver: (score: number) => void
 }
 
-export default function GameScreen({ onGoMain, onClear, onGameOver }: GameScreenProps) {
+export default function GameScreen({ mission, onGoMain, onClear, onGameOver }: GameScreenProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const keys = useKeyInput()
   const playerRef = useRef(createPlayer())
   const wiresRef = useRef<Wire[]>([])
-  const ballsRef = useRef<Ball[]>(initialBalls())
+  const ballsRef = useRef<Ball[]>(initialBalls(mission))
   const fireCooldownRef = useRef(0)
   const livesRef = useRef(MAX_LIVES)
   const invincibleRef = useRef(0)
   const scoreRef = useRef(0)
   const clearedRef = useRef(false)
-  const timeLeftRef = useRef(TIME_LIMIT)
+  const timeLeftRef = useRef(mission.timeLimit)
   const hitCountRef = useRef(0)
   const prevBallCountRef = useRef(ballsRef.current.length)
   const tutorialRef = useRef<TutorialState>({
@@ -66,7 +71,7 @@ export default function GameScreen({ onGoMain, onClear, onGameOver }: GameScreen
 
   const [lives, setLives] = useState(MAX_LIVES)
   const [score, setScore] = useState(0)
-  const [timeLeft, setTimeLeft] = useState(TIME_LIMIT)
+  const [timeLeft, setTimeLeft] = useState(mission.timeLimit)
   const [tutorialMessage, setTutorialMessage] = useState('')
 
   function showTutorial(message: string) {
@@ -76,11 +81,11 @@ export default function GameScreen({ onGoMain, onClear, onGameOver }: GameScreen
   }
 
   function resetStage() {
-    ballsRef.current = initialBalls()
+    ballsRef.current = initialBalls(mission)
     wiresRef.current = []
-    timeLeftRef.current = TIME_LIMIT
+    timeLeftRef.current = mission.timeLimit
     prevBallCountRef.current = ballsRef.current.length
-    setTimeLeft(TIME_LIMIT)
+    setTimeLeft(mission.timeLimit)
   }
 
   const update = useCallback((deltaTime: number) => {
@@ -88,7 +93,6 @@ export default function GameScreen({ onGoMain, onClear, onGameOver }: GameScreen
     const player = playerRef.current
     const tutorial = tutorialRef.current
 
-    // 튜토리얼 step1: 시작 직후 1회
     if (!tutorial.step1Shown) {
       tutorial.step1Shown = true
       showTutorial('← → 키로 이동, 스페이스바로 와이어 발사!')
@@ -116,23 +120,16 @@ export default function GameScreen({ onGoMain, onClear, onGameOver }: GameScreen
       setScore(scoreRef.current)
     }
 
-    // 튜토리얼 step2: 첫 번째 공 분열 감지
     if (!tutorial.step2Shown && nextBalls.length > prevCount) {
       tutorial.step2Shown = true
       showTutorial('공이 둘로 나뉩니다. 작은 공을 모두 없애세요!')
     }
 
-    // 튜토리얼 step3: 극소 공만 남았을 때
-    if (
-      !tutorial.step3Shown &&
-      nextBalls.length > 0 &&
-      nextBalls.every(b => b.level === 1)
-    ) {
+    if (!tutorial.step3Shown && nextBalls.length > 0 && nextBalls.every(b => b.level === 1)) {
       tutorial.step3Shown = true
       showTutorial('거의 다 왔어요! 마지막 공을 제거하세요.')
     }
 
-    // 튜토리얼 메시지 타이머
     if (tutorial.timer > 0) {
       tutorial.timer -= deltaTime
       if (tutorial.timer <= 0) {
@@ -155,8 +152,7 @@ export default function GameScreen({ onGoMain, onClear, onGameOver }: GameScreen
 
     // 제한 시간
     timeLeftRef.current -= deltaTime
-    const displayTime = Math.ceil(Math.max(0, timeLeftRef.current))
-    setTimeLeft(displayTime)
+    setTimeLeft(Math.ceil(Math.max(0, timeLeftRef.current)))
 
     if (timeLeftRef.current <= 0) {
       livesRef.current -= 1
@@ -180,7 +176,7 @@ export default function GameScreen({ onGoMain, onClear, onGameOver }: GameScreen
         onGameOver(scoreRef.current)
       }
     }
-  }, [keys, onClear, onGameOver])
+  }, [keys, mission, onClear, onGameOver])
 
   const draw = useCallback(() => {
     const canvas = canvasRef.current

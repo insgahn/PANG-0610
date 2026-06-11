@@ -110,3 +110,8 @@
   color: rgba(255, 255, 255, 0.75);
   letter-spacing: 0.1em;
 }
+
+.actions {
+  display: flex;
+  gap: 16px;
+}

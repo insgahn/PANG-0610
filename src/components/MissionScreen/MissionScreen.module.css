@@ -1,0 +1,123 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: 32px;
+  background: #0a0a14;
+  background-image:
+    radial-gradient(ellipse 70% 55% at 20% 20%, rgba(120, 60, 255, 0.55) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 50% at 80% 15%, rgba(0, 180, 255, 0.45) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 60% at 75% 85%, rgba(255, 60, 160, 0.4) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 45% at 15% 80%, rgba(0, 220, 180, 0.35) 0%, transparent 60%);
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: 0.35em;
+  color: #fff;
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.6),
+    0 0 40px rgba(180, 130, 255, 0.5);
+  margin: 0;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 420px;
+}
+
+.card {
+  width: 100%;
+  text-align: left;
+  padding: 24px 28px;
+  border-radius: 20px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-top-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 2px 0 inset rgba(255, 255, 255, 0.2), 0 12px 40px rgba(0, 0, 0, 0.3);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  color: #fff;
+}
+
+.card:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.cardFocused {
+  border-color: rgba(160, 120, 255, 0.7);
+  border-top-color: rgba(200, 180, 255, 0.8);
+  box-shadow:
+    0 2px 0 inset rgba(255, 255, 255, 0.25),
+    0 0 0 2px rgba(160, 120, 255, 0.4),
+    0 12px 40px rgba(0, 0, 0, 0.3);
+  background: rgba(130, 90, 255, 0.15);
+}
+
+.cardLocked {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.missionTitle {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.lockIcon {
+  font-style: normal;
+}
+
+.clearedBadge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #7fffb2;
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 10px rgba(100, 255, 160, 0.6);
+}
+
+.challengeBadge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(255, 210, 100, 0.9);
+}
+
+.description {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 0 0 8px;
+  letter-spacing: 0.02em;
+}
+
+.record {
+  display: flex;
+  gap: 20px;
+  margin-top: 4px;
+}
+
+.recordItem {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 500;
+}
+
+.gradeS { color: #ffd700; text-shadow: 0 0 8px rgba(255, 200, 0, 0.6); font-weight: 700; }
+.gradeA { color: #c0c0c0; font-weight: 700; }
+.gradeB { color: #7ecfff; font-weight: 700; }
+.gradeC { color: rgba(255, 255, 255, 0.75); font-weight: 700; }
